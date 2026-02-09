@@ -333,6 +333,7 @@ const INFRASTRUCTURE = {
             ethereum: { name: 'Ethereum Mainnet', min: 1000, max: 5000 },
             polygon: { name: 'Polygon', min: 10, max: 50 },
             solana: { name: 'Solana', min: 5, max: 20 },
+            stellar: { name: 'Stellar', min: 1, max: 5 },
             arbitrum: { name: 'Arbitrum', min: 50, max: 200 },
             optimism: { name: 'Optimism', min: 50, max: 200 },
             bsc: { name: 'BNB Chain', min: 20, max: 100 },

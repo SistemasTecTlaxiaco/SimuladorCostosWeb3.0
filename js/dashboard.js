@@ -279,30 +279,34 @@ const Dashboard = {
 
         container.innerHTML = team.map(member => `
             <div class="team-member-card glass-card">
-                <div class="member-avatar">
-                    ${member.icon}
-                </div>
-                <div class="member-info">
-                    <h4 class="member-name">${member.name}</h4>
-                    <span class="member-dedication">${member.dedicationName}</span>
-                </div>
-                <div class="member-stats">
-                    <div class="stat">
-                        <span class="stat-value">${formatCurrency(member.rate)}</span>
-                        <span class="stat-label">/ hora</span>
+                <div class="member-header-row">
+                    <div class="member-avatar">
+                        ${member.icon}
                     </div>
-                    <div class="stat">
-                        <span class="stat-value">${member.hoursPerSprint}h</span>
-                        <span class="stat-label">/ sprint</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-value">${formatCurrency(member.costPerSprint)}</span>
-                        <span class="stat-label">/ sprint</span>
+                    <div class="member-info">
+                        <h4 class="member-name">${member.name}</h4>
+                        <span class="member-role-badge">${member.dedicationName}</span>
                     </div>
                 </div>
-                <div class="member-total">
-                    <span class="total-label">Costo Total Proyecto</span>
-                    <span class="total-value">${formatCurrency(member.totalCost)}</span>
+                
+                <div class="member-stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-val">${formatCurrency(member.rate)}</span>
+                        <span class="stat-lbl">/ hora</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-val">${member.hoursPerSprint}h</span>
+                        <span class="stat-lbl">/ sprint</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-val">${formatCurrency(member.costPerSprint)}</span>
+                        <span class="stat-lbl">/ sprint</span>
+                    </div>
+                </div>
+
+                <div class="member-footer">
+                    <span class="total-lbl">Costo Total</span>
+                    <span class="total-val">${formatCurrency(member.totalCost)}</span>
                 </div>
             </div>
         `).join('');

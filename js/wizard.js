@@ -500,9 +500,9 @@ const Wizard = {
                 <div class="sprint-config-grid">
                     <div class="config-card glass-card">
                         <h4 class="config-title">⏱️ Duración del Sprint</h4>
-                        <div class="option-buttons">
+                        <div class="config-options">
                             ${SPRINT_CONFIG.durations.map(d => `
-                                <button class="option-btn ${this.config.sprints.duration === d.weeks ? 'selected' : ''} 
+                                <button class="config-option ${this.config.sprints.duration === d.weeks ? 'selected' : ''} 
                                         ${d.recommended ? 'recommended' : ''}"
                                         data-config="duration" data-value="${d.weeks}">
                                     ${d.name}
@@ -526,9 +526,9 @@ const Wizard = {
                     </div>
                     <div class="config-card glass-card">
                         <h4 class="config-title">📆 Días Laborables</h4>
-                        <div class="option-buttons">
+                        <div class="config-options">
                             ${SPRINT_CONFIG.workDays.map(d => `
-                                <button class="option-btn ${this.config.sprints.workDays === d.days ? 'selected' : ''}"
+                                <button class="config-option ${this.config.sprints.workDays === d.days ? 'selected' : ''}"
                                         data-config="workDays" data-value="${d.days}">
                                     ${d.name}
                                 </button>
@@ -537,9 +537,9 @@ const Wizard = {
                     </div>
                     <div class="config-card glass-card">
                         <h4 class="config-title">🕐 Horas por Día</h4>
-                        <div class="option-buttons">
+                        <div class="config-options">
                             ${SPRINT_CONFIG.hoursPerDay.map(h => `
-                                <button class="option-btn ${this.config.sprints.hoursPerDay === h.hours ? 'selected' : ''}"
+                                <button class="config-option ${this.config.sprints.hoursPerDay === h.hours ? 'selected' : ''}"
                                         data-config="hoursPerDay" data-value="${h.hours}">
                                     ${h.name}
                                 </button>
@@ -571,12 +571,12 @@ const Wizard = {
         container.innerHTML = html;
 
         // Bind events
-        container.querySelectorAll('.option-btn').forEach(btn => {
+        container.querySelectorAll('.config-option').forEach(btn => {
             btn.addEventListener('click', () => {
                 const config = btn.dataset.config;
                 const value = parseInt(btn.dataset.value);
 
-                btn.parentElement.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+                btn.parentElement.querySelectorAll('.config-option').forEach(b => b.classList.remove('selected'));
                 btn.classList.add('selected');
 
                 this.config.sprints[config] = value;
