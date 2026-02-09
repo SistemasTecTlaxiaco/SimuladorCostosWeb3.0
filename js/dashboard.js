@@ -198,8 +198,11 @@ const Dashboard = {
 
         for (let i = 1; i <= sprints.total; i++) {
             const isCompleted = i <= sprints.current;
-            const isCurrent = i === sprints.current;
+            const isCurrent = i === sprints.current + 1;
             const sprintData = sprints.completed.find(s => s.number === i);
+            const plannedActivities = sprints.plannedActivities ? sprints.plannedActivities[i] : [];
+            const activitiesToShow = isCompleted ? (sprintData ? sprintData.activities : []) : plannedActivities;
+            const activitiesTitle = isCompleted ? '📝 Actividades Realizadas' : '📅 Actividades Planificadas';
 
             html += `
                 <div class="sprint-card glass-card ${isCompleted ? 'completed' : ''} ${isCurrent ? 'current' : ''}">
@@ -229,31 +232,32 @@ const Dashboard = {
                                 `).join('')}
                             </div>
                         ` : ''}
-                        ${sprintData.activities && sprintData.activities.length > 0 ? `
-                            <div class="sprint-activities">
-                                <h5 class="activities-title">📝 Actividades Realizadas</h5>
-                                <div class="activities-list">
-                                    ${sprintData.activities.map(act => `
-                                        <div class="activity-item">
-                                            <div class="activity-main">
-                                                <span class="activity-name">${act.task}</span>
-                                                <span class="activity-role">${act.role}</span>
-                                            </div>
-                                            <div class="activity-meta">
-                                                <span>${act.hours}h @ ${formatCurrency(act.rate)}/h</span>
-                                                <span class="activity-cost">${formatCurrency(act.cost)}</span>
-                                            </div>
-                                        </div>
-                                    `).join('')}
-                                </div>
-                            </div>
-                        ` : ''}
                     ` : `
                         <div class="sprint-preview">
                             <span class="preview-text">Duración: ${sprints.duration} semanas</span>
                             <span class="preview-text">Estimado: ${formatCurrency(metrics.burnRate)}</span>
                         </div>
                     `}
+                    
+                    ${activitiesToShow && activitiesToShow.length > 0 ? `
+                        <div class="sprint-activities">
+                            <h5 class="activities-title">${activitiesTitle}</h5>
+                            <div class="activities-list">
+                                ${activitiesToShow.map(act => `
+                                    <div class="activity-item ${!isCompleted ? 'planned' : ''}">
+                                        <div class="activity-main">
+                                            <span class="activity-name">${act.task}</span>
+                                            <span class="activity-role">${act.role}</span>
+                                        </div>
+                                        <div class="activity-meta">
+                                            <span>${act.hours}h</span>
+                                            <span class="activity-cost">${formatCurrency(act.cost)}</span>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
                 </div>
             `;
         }

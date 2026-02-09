@@ -80,7 +80,8 @@ const Calculator = {
                 workDays: config.sprints.workDays,
                 hoursPerDay: config.sprints.hoursPerDay,
                 completed: [],
-                events: []
+                events: [],
+                plannedActivities: this.generateAllPlannedActivities(config)
             },
             team: this.buildTeamDetails(config),
             metrics: {
@@ -287,8 +288,13 @@ const Calculator = {
         // Generate random events
         const events = Events.generateSprintEvents(projectState);
 
-        // Generate detailed activities
-        const activities = this.generateSprintActivities(projectState);
+        // Get planned activities if available, otherwise generate new ones
+        let activities;
+        if (sprints.plannedActivities && sprints.plannedActivities[sprints.current]) {
+            activities = sprints.plannedActivities[sprints.current];
+        } else {
+            activities = this.generateSprintActivities(projectState);
+        }
 
         // Calculate additional costs from events
         let additionalCost = 0;
@@ -490,12 +496,33 @@ const Calculator = {
     },
 
     /**
+     * Generate planned activities for all sprints
+     */
+    generateAllPlannedActivities(config) {
+        const planned = {};
+        for (let i = 1; i <= config.sprints.total; i++) {
+            // Mock state for generator
+            const mockState = {
+                config: config,
+                sprints: { current: i, total: config.sprints.total },
+                team: config.team
+            };
+            planned[i] = this.generateSprintActivities(mockState, i, config.sprints.total);
+        }
+        return planned;
+    },
+
+    /**
      * Generate activities for the current sprint
      */
-    generateSprintActivities(projectState) {
+    generateSprintActivities(projectState, sprintCurrent = null, sprintTotal = null) {
         const { sprints, team } = projectState;
-        const progress = sprints.current / sprints.total;
-        const teamDetails = this.buildTeamDetails(projectState.config);
+
+        const current = sprintCurrent || sprints.current;
+        const total = sprintTotal || sprints.total;
+
+        const progress = current / total;
+        const teamDetails = this.buildTeamDetails(projectState.config || projectState); // Handle both full state or config
 
         let categories = [];
 
