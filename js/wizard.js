@@ -498,7 +498,8 @@ const Wizard = {
                     <p class="step-description">Define la estructura temporal del proyecto</p>
                 </div>
                 <div class="sprint-config-grid">
-                    <div class="config-card glass-card">
+                    <div class="config-card glas
+                    s-card">
                         <h4 class="config-title">⏱️ Duración del Sprint</h4>
                         <div class="config-options">
                             ${SPRINT_CONFIG.durations.map(d => `
