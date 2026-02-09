@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Simulador Interactivo de Estimación de Costos para Proyectos de Desarrollo de Software Web 3.0 - Herramienta educativa para estudiantes de ingeniería de software">
+    <meta name="keywords" content="software cost estimation, web3, blockchain, DeFi, NFT, DAO, sprint planning, agile">
+    <meta name="author" content="Software Engineering Education">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Web 3.0 Cost Simulator">
+    <meta property="og:description" content="Simulador de costos para proyectos blockchain y Web 3.0">
+    <meta property="og:type" content="website">
+    
+    <title>🎯 Web 3.0 Cost Simulator | Estimación de Costos de Software</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/wizard.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/charts.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader">
+            <div class="loader-ring"></div>
+            <div class="loader-ring"></div>
+            <div class="loader-ring"></div>
+            <span class="loader-text">Cargando Simulador...</span>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app" class="app-container hidden">
+        
+        <!-- Landing Page -->
+        <section id="landing-page" class="landing-page">
+            <div class="landing-content">
+                <div class="landing-hero">
+                    <div class="hero-badge">
+                        <span class="badge-icon">🚀</span>
+                        <span class="badge-text">Web 3.0 Ready</span>
+                    </div>
+                    <h1 class="hero-title">
+                        <span class="gradient-text">Cost Simulator</span>
+                        <br>
+                        <span class="hero-subtitle">Proyectos Web 3.0</span>
+                    </h1>
+                    <p class="hero-description">
+                        Simula y estima los costos reales de desarrollo de proyectos 
+                        <strong>DeFi</strong>, <strong>NFT</strong>, <strong>DAO</strong> y más. 
+                        Aprende planificación ágil con datos del mundo real.
+                    </p>
+                    <div class="hero-features">
+                        <div class="feature-item">
+                            <span class="feature-icon">💎</span>
+                            <span class="feature-text">Costos Reales</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">📊</span>
+                            <span class="feature-text">Métricas Ágiles</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">🎮</span>
+                            <span class="feature-text">Gamificación</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">📋</span>
+                            <span class="feature-text">Reportes PDF</span>
+                        </div>
+                    </div>
+                    <button id="start-simulation-btn" class="btn btn-primary btn-large pulse-animation">
+                        <span class="btn-icon">🎯</span>
+                        <span class="btn-text">Comenzar Simulación</span>
+                        <span class="btn-arrow">→</span>
+                    </button>
+                </div>
+                
+                <div class="landing-stats">
+                    <div class="stat-card glass-card">
+                        <span class="stat-value" data-target="7">0</span>
+                        <span class="stat-label">Tipos de Proyecto</span>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <span class="stat-value" data-target="10">0</span>
+                        <span class="stat-label">Roles de Equipo</span>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <span class="stat-value" data-target="50">0</span>
+                        <span class="stat-label">+ Eventos</span>
+                    </div>
+                </div>
+                
+                <div class="landing-visual">
+                    <div class="floating-cards">
+                        <div class="floating-card card-1">
+                            <span class="card-emoji">🔷</span>
+                            <span class="card-label">DeFi</span>
+                        </div>
+                        <div class="floating-card card-2">
+                            <span class="card-emoji">🎨</span>
+                            <span class="card-label">NFT</span>
+                        </div>
+                        <div class="floating-card card-3">
+                            <span class="card-emoji">🏛️</span>
+                            <span class="card-label">DAO</span>
+                        </div>
+                        <div class="floating-card card-4">
+                            <span class="card-emoji">🎮</span>
+                            <span class="card-label">GameFi</span>
+                        </div>
+                        <div class="floating-card card-5">
+                            <span class="card-emoji">🔗</span>
+                            <span class="card-label">Bridge</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="landing-footer">
+                <p>🎓 Herramienta educativa para estudiantes de Ingeniería de Software</p>
+            </div>
+        </section>
+
+        <!-- Wizard Section -->
+        <section id="wizard-section" class="wizard-section hidden">
+            <div class="wizard-container">
+                <!-- Progress Bar -->
+                <div class="wizard-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="wizard-progress-fill"></div>
+                    </div>
+                    <div class="progress-steps">
+                        <div class="progress-step active" data-step="1">
+                            <span class="step-number">1</span>
+                            <span class="step-label">Proyecto</span>
+                        </div>
+                        <div class="progress-step" data-step="2">
+                            <span class="step-number">2</span>
+                            <span class="step-label">Alcance</span>
+                        </div>
+                        <div class="progress-step" data-step="3">
+                            <span class="step-number">3</span>
+                            <span class="step-label">Equipo</span>
+                        </div>
+                        <div class="progress-step" data-step="4">
+                            <span class="step-number">4</span>
+                            <span class="step-label">Sprints</span>
+                        </div>
+                        <div class="progress-step" data-step="5">
+                            <span class="step-number">5</span>
+                            <span class="step-label">Infra</span>
+                        </div>
+                        <div class="progress-step" data-step="6">
+                            <span class="step-number">6</span>
+                            <span class="step-label">Extras</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wizard Content -->
+                <div class="wizard-content" id="wizard-content">
+                    <!-- Steps will be dynamically loaded here -->
+                </div>
+
+                <!-- Wizard Navigation -->
+                <div class="wizard-navigation">
+                    <button id="wizard-prev-btn" class="btn btn-secondary hidden">
+                        <span class="btn-arrow">←</span>
+                        <span class="btn-text">Anterior</span>
+                    </button>
+                    <button id="wizard-next-btn" class="btn btn-primary">
+                        <span class="btn-text">Siguiente</span>
+                        <span class="btn-arrow">→</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard-section" class="dashboard-section hidden">
+            <!-- Dashboard Header -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <h1 class="project-title" id="project-title">Mi Proyecto</h1>
+                    <span class="project-type-badge" id="project-type-badge">DeFi</span>
+                </div>
+                <div class="header-center">
+                    <div class="sprint-indicator">
+                        <span class="sprint-label">Sprint</span>
+                        <span class="sprint-current" id="sprint-current">1</span>
+                        <span class="sprint-separator">/</span>
+                        <span class="sprint-total" id="sprint-total">8</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button id="simulate-sprint-btn" class="btn btn-accent">
+                        <span class="btn-icon">⚡</span>
+                        <span class="btn-text">Simular Sprint</span>
+                    </button>
+                    <button id="export-report-btn" class="btn btn-secondary">
+                        <span class="btn-icon">📥</span>
+                        <span class="btn-text">Exportar</span>
+                    </button>
+                    <button id="new-simulation-btn" class="btn btn-ghost">
+                        <span class="btn-icon">🔄</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard Tabs -->
+            <nav class="dashboard-tabs">
+                <button class="tab-btn active" data-tab="overview">
+                    <span class="tab-icon">📊</span>
+                    <span class="tab-label">Dashboard</span>
+                </button>
+                <button class="tab-btn" data-tab="sprints">
+                    <span class="tab-icon">🏃</span>
+                    <span class="tab-label">Sprints</span>
+                </button>
+                <button class="tab-btn" data-tab="team">
+                    <span class="tab-icon">👥</span>
+                    <span class="tab-label">Equipo</span>
+                </button>
+                <button class="tab-btn" data-tab="achievements">
+                    <span class="tab-icon">🏆</span>
+                    <span class="tab-label">Logros</span>
+                </button>
+            </nav>
+
+            <!-- Dashboard Content -->
+            <main class="dashboard-content">
+                <!-- Overview Tab -->
+                <div id="tab-overview" class="tab-content active">
+                    <!-- Budget Overview -->
+                    <div class="budget-overview glass-card">
+                        <div class="budget-header">
+                            <h2 class="section-title">💰 Presupuesto Total</h2>
+                            <span class="budget-total" id="budget-total">$0</span>
+                        </div>
+                        <div class="budget-progress">
+                            <div class="progress-bar-large">
+                                <div class="progress-fill-large" id="budget-progress-fill"></div>
+                            </div>
+                            <div class="budget-stats">
+                                <div class="budget-stat">
+                                    <span class="stat-label">Gastado</span>
+                                    <span class="stat-value success" id="budget-spent">$0</span>
+                                </div>
+                                <div class="budget-stat">
+                                    <span class="stat-label">Restante</span>
+                                    <span class="stat-value" id="budget-remaining">$0</span>
+                                </div>
+                                <div class="budget-stat">
+                                    <span class="stat-label">% Usado</span>
+                                    <span class="stat-value" id="budget-percentage">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Metrics Grid -->
+                    <div class="metrics-grid">
+                        <div class="metric-card glass-card">
+                            <div class="metric-icon">⏱️</div>
+                            <div class="metric-info">
+                                <span class="metric-value" id="days-remaining">0</span>
+                                <span class="metric-label">Días Restantes</span>
+                            </div>
+                        </div>
+                        <div class="metric-card glass-card">
+                            <div class="metric-icon">🔥</div>
+                            <div class="metric-info">
+                                <span class="metric-value" id="burn-rate">$0</span>
+                                <span class="metric-label">Burn Rate/Sprint</span>
+                            </div>
+                        </div>
+                        <div class="metric-card glass-card">
+                            <div class="metric-icon">👥</div>
+                            <div class="metric-info">
+                                <span class="metric-value" id="team-size">0</span>
+                                <span class="metric-label">Team Members</span>
+                            </div>
+                        </div>
+                        <div class="metric-card glass-card">
+                            <div class="metric-icon" id="risk-icon">🟢</div>
+                            <div class="metric-info">
+                                <span class="metric-value" id="risk-level">Bajo</span>
+                                <span class="metric-label">Nivel de Riesgo</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Section -->
+                    <div class="charts-grid">
+                        <div class="chart-card glass-card">
+                            <h3 class="chart-title">📈 Burn-Down Chart</h3>
+                            <div class="chart-container">
+                                <canvas id="burndown-chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card glass-card">
+                            <h3 class="chart-title">🥧 Distribución de Costos</h3>
+                            <div class="chart-container">
+                                <canvas id="cost-distribution-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cost Breakdown -->
+                    <div class="breakdown-section glass-card">
+                        <h3 class="section-title">📋 Breakdown de Costos</h3>
+                        <div class="breakdown-grid" id="cost-breakdown">
+                            <!-- Dynamically populated -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sprints Tab -->
+                <div id="tab-sprints" class="tab-content hidden">
+                    <div class="sprints-timeline" id="sprints-timeline">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <!-- Team Tab -->
+                <div id="tab-team" class="tab-content hidden">
+                    <div class="team-grid" id="team-grid">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <!-- Achievements Tab -->
+                <div id="tab-achievements" class="tab-content hidden">
+                    <div class="achievements-header">
+                        <div class="total-points">
+                            <span class="points-icon">⭐</span>
+                            <span class="points-value" id="total-points">0</span>
+                            <span class="points-label">Puntos</span>
+                        </div>
+                    </div>
+                    <div class="achievements-grid" id="achievements-grid">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+            </main>
+        </section>
+    </div>
+
+    <!-- Modal Container -->
+    <div id="modal-container" class="modal-container hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content glass-card" id="modal-content">
+            <!-- Modal content dynamically inserted -->
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/wizard.js"></script>
+    <script src="js/calculator.js"></script>
+    <script src="js/events.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/export.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
