@@ -311,6 +311,8 @@ const INFRASTRUCTURE = {
             quicknode_starter: { name: 'QuickNode Starter', price: 9, description: 'Basic tier' },
             quicknode_growth: { name: 'QuickNode Growth', price: 49, description: 'Standard tier' },
             quicknode_business: { name: 'QuickNode Business', price: 299, description: 'Enterprise tier' },
+            stellar_horizon: { name: 'Stellar Horizon (Futurenet)', price: 0, description: 'Testnet Access' },
+            stellar_core: { name: 'Stellar Core Node', price: 150, description: 'Validator Node' },
             self_hosted: { name: 'Nodo Propio', price: 500, setupCost: 2000, description: 'Full control' }
         }
     },
@@ -620,6 +622,51 @@ const SPRINT_CONFIG = {
 };
 
 // ============================================
+// ACTIVIDADES POR SPRINT (Base de Datos)
+// ============================================
+const SPRINT_ACTIVITIES_DB = {
+    setup: [
+        { task: 'Configuración de entorno de desarrollo', role: 'devops_engineer', hours: 8 },
+        { task: 'Diseño de arquitectura inicial', role: 'blockchain_architect', hours: 16 },
+        { task: 'Setup de repositorio y CI/CD', role: 'devops_engineer', hours: 12 },
+        { task: 'Definición de historias de usuario', role: 'product_owner', hours: 10 },
+        { task: 'Diseño de base de datos', role: 'backend_dev', hours: 8 }
+    ],
+    smart_contracts: [
+        { task: 'Desarrollo de contrato ERC-20/Token', role: 'smart_contract_dev', hours: 12 },
+        { task: 'Implementación de lógica de Staking', role: 'smart_contract_dev', hours: 20 },
+        { task: 'Tests unitarios de contratos', role: 'smart_contract_dev', hours: 16 },
+        { task: 'Optimización de Gas', role: 'smart_contract_dev', hours: 8 },
+        { task: 'Integración con Oráculos', role: 'smart_contract_dev', hours: 12 }
+    ],
+    frontend: [
+        { task: 'Implementación de Wallet Connect', role: 'frontend_dev', hours: 6 },
+        { task: 'Maquetación de Dashboard', role: 'frontend_dev', hours: 16 },
+        { task: 'Integración de Web3.js/Ethers', role: 'frontend_dev', hours: 12 },
+        { task: 'Diseño de componentes UI', role: 'ui_ux_designer', hours: 10 },
+        { task: 'Responsive Design adjustments', role: 'frontend_dev', hours: 8 }
+    ],
+    backend: [
+        { task: 'API REST para datos off-chain', role: 'backend_dev', hours: 16 },
+        { task: 'Indexing de eventos blockchain', role: 'backend_dev', hours: 20 },
+        { task: 'Autenticación usuarios (Auth0/SIWE)', role: 'backend_dev', hours: 10 },
+        { task: 'Configuración de IPFS Pinning', role: 'devops_engineer', hours: 6 }
+    ],
+    qa: [
+        { task: 'Pruebas de integración E2E', role: 'qa_tester', hours: 16 },
+        { task: 'Auditoría interna de seguridad', role: 'security_auditor', hours: 24 },
+        { task: 'Bug fixing y regresión', role: 'backend_dev', hours: 12 },
+        { task: 'Performance testing', role: 'qa_tester', hours: 8 }
+    ],
+    deployment: [
+        { task: 'Despliegue a Testnet', role: 'devops_engineer', hours: 4 },
+        { task: 'Verificación de contratos', role: 'smart_contract_dev', hours: 2 },
+        { task: 'Preparación de scripts de migración', role: 'blockchain_architect', hours: 8 },
+        { task: 'Documentación técnica final', role: 'product_owner', hours: 10 }
+    ]
+};
+
+// ============================================
 // HELPER FUNCTIONS
 // ============================================
 
@@ -678,6 +725,7 @@ if (typeof module !== 'undefined' && module.exports) {
         SIMULATION_EVENTS,
         ACHIEVEMENTS,
         SPRINT_CONFIG,
+        SPRINT_ACTIVITIES_DB,
         formatCurrency,
         formatNumber,
         getRandomInRange,

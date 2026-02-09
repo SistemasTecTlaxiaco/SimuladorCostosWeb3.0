@@ -286,6 +286,11 @@ const Calculator = {
 
         // Generate random events
         const events = Events.generateSprintEvents(projectState);
+
+        // Generate detailed activities
+        const activities = this.generateSprintActivities(projectState);
+
+        // Calculate additional costs from events
         let additionalCost = 0;
         let additionalHours = 0;
 
@@ -334,6 +339,7 @@ const Calculator = {
             cost: Math.round(sprintCost),
             velocity: velocity,
             events: events,
+            activities: activities,
             completedAt: new Date().toISOString()
         });
 
@@ -481,6 +487,55 @@ const Calculator = {
         }
 
         return unlocked;
+    },
+
+    /**
+     * Generate activities for the current sprint
+     */
+    generateSprintActivities(projectState) {
+        const { sprints, team } = projectState;
+        const progress = sprints.current / sprints.total;
+        const teamDetails = this.buildTeamDetails(projectState.config);
+
+        let categories = [];
+
+        // Determine phase
+        if (progress <= 0.2) {
+            categories = ['setup', 'smart_contracts'];
+        } else if (progress <= 0.8) {
+            categories = ['smart_contracts', 'frontend', 'backend'];
+        } else {
+            categories = ['qa', 'deployment', 'frontend'];
+        }
+
+        const activities = [];
+        const numActivities = getRandomInRange(4, 7); // Pick 4-7 activities
+
+        for (let i = 0; i < numActivities; i++) {
+            const category = pickRandom(categories);
+            const template = pickRandom(SPRINT_ACTIVITIES_DB[category]);
+
+            // Find role rate
+            const roleDetail = teamDetails.find(m => m.id === template.role);
+            const rate = roleDetail ? roleDetail.rate : 75; // Default if not found
+            const roleName = roleDetail ? roleDetail.name : TEAM_ROLES[template.role]?.name || template.role;
+
+            // Variate hours slightly
+            const hours = Math.round(template.hours * (0.8 + Math.random() * 0.4));
+            const cost = hours * rate;
+
+            activities.push({
+                task: template.task,
+                role: roleName,
+                roleId: template.role,
+                hours: hours,
+                rate: rate,
+                cost: cost,
+                category: category
+            });
+        }
+
+        return activities;
     },
 
     /**

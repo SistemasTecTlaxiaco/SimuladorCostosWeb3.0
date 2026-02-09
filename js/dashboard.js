@@ -229,6 +229,25 @@ const Dashboard = {
                                 `).join('')}
                             </div>
                         ` : ''}
+                        ${sprintData.activities && sprintData.activities.length > 0 ? `
+                            <div class="sprint-activities">
+                                <h5 class="activities-title">📝 Actividades Realizadas</h5>
+                                <div class="activities-list">
+                                    ${sprintData.activities.map(act => `
+                                        <div class="activity-item">
+                                            <div class="activity-main">
+                                                <span class="activity-name">${act.task}</span>
+                                                <span class="activity-role">${act.role}</span>
+                                            </div>
+                                            <div class="activity-meta">
+                                                <span>${act.hours}h @ ${formatCurrency(act.rate)}/h</span>
+                                                <span class="activity-cost">${formatCurrency(act.cost)}</span>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        ` : ''}
                     ` : `
                         <div class="sprint-preview">
                             <span class="preview-text">Duración: ${sprints.duration} semanas</span>
